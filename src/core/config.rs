@@ -7,11 +7,9 @@ use std::{
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 #[cfg(not(test))]
-pub const ARCH_FS_ROOT: &str = "/data/data/app.polarbear/files/arch";
+pub const CHROOT_FS_ROOT: &str = "/data/data/app.polarbear/files/chroot";
 #[cfg(test)]
-pub const ARCH_FS_ROOT: &str = "/data/local/tmp/arch";
-
-pub const ARCH_FS_ARCHIVE: &str = "https://github.com/termux/proot-distro/releases/download/v4.29.0/archlinux-aarch64-pd-v4.29.0.tar.xz";
+pub const CHROOT_FS_ROOT: &str = "/data/local/tmp/chroot";
 
 pub const WAYLAND_SOCKET_NAME: &str = "wayland-0";
 

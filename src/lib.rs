@@ -5,6 +5,8 @@ pub mod core {
 #[cfg(target_os = "android")]
 pub mod android {
 
+    pub mod audio;
+    pub mod jni;
     pub mod main;
     pub mod app {
         pub mod build;
@@ -14,10 +16,9 @@ pub mod android {
         pub mod wayland;
         pub mod webview;
     }
-    pub mod proot {
+    pub mod chroot {
         pub mod launch;
         pub mod process;
-        pub mod setup;
     }
     pub mod utils {
         pub mod application_context;
