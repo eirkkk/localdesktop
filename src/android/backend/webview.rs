@@ -35,18 +35,31 @@ impl WebviewBackend {
                 // Reject new connections if there is already an active client
                 if active_client.is_some() {
                     log::info!("Rejecting new connection: already an active client");
-                    request.reject().unwrap();
+                    if let Err(e) = request.reject() {
+                        log::error!("Failed to reject connection: {}", e);
+                    }
                     continue;
                 }
 
                 // Accept the new client
                 if !request.protocols().contains(&"rust-websocket".to_string()) {
-                    request.reject().unwrap();
+                    if let Err(e) = request.reject() {
+                        log::error!("Failed to reject connection: {}", e);
+                    }
                     continue;
                 }
 
-                let client = request.use_protocol("rust-websocket").accept().unwrap();
-                let ip = client.peer_addr().unwrap();
+                let client = match request.use_protocol("rust-websocket").accept() {
+                    Ok(client) => client,
+                    Err(e) => {
+                        log::error!("Failed to accept connection: {}", e);
+                        continue;
+                    }
+                };
+                let ip = client
+                    .peer_addr()
+                    .map(|addr| addr.to_string())
+                    .unwrap_or_else(|_| "unknown".to_string());
                 log::info!("Connection from {}", ip);
 
                 // Store the new client
